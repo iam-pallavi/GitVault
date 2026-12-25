@@ -1,65 +1,73 @@
 <div align="center">
 
-# Git Rebase — Animated Visual Guide
+# Git Rebase — Easy Visual Guide
 
-### Follow how Git replays commits onto a new base.
+**Rebase means putting your branch's work after the latest work from another branch.**
 
 </div>
 
-> Use this page alongside the [Git Rebase README](README.md). The README covers commands; this page focuses on the commit graph.
-
 ## 1. Before rebase
 
-<img src="../assets/git-rebase-animated.svg" width="100%" alt="Feature commits before rebase"/>
+<img src="../assets/git-rebase-animated.svg" width="100%" alt="Git rebase visual"/>
 
-    C1---C2  feature
-   /
+```text
+      C1---C2  feature
+     /
 A---B---D---E  main
+```
 
-Feature work started at an older point. The main branch has moved forward.
+Your feature branch has two commits. Meanwhile, main has moved forward.
 
 ## 2. After rebase
 
-    A---B---D---E---C1'---C2'  feature
-                 main
+```text
+A---B---D---E---C1'---C2'  feature
+             main
+```
 
-Git replays each feature commit on top of the new base. The replayed commits have new IDs.
+Git applies your feature commits again after the latest main commit. The new commits get new IDs.
 
-## 3. Rebase workflow
+## 3. Commands in order
 
-    git switch feature
-            |
-            v
-    git rebase main
-            |
-            v
-    Git replays commits one by one
-            |
-            v
-       Any conflict?
-       /         \
-     Yes          No
-      |            |
-    Resolve       Rebase
-    file          complete
-      |
-    git add path/to/file
-      |
-    git rebase --continue
+```bash
+git switch main
+git pull --ff-only origin main
+git switch feature
+git rebase main
+git log --oneline --graph --all
+```
 
-## 4. Interactive rebase
+## 4. If there is a conflict
 
-    pick    Commit A  → keep
-    reword  Commit B  → edit message
-    squash  Commit C  → combine with previous
-    fixup   Commit D  → combine, discard its message
-    drop    Commit E  → remove from resulting history
+```bash
+git status
+# Open the conflicted file and fix the content
+git add path/to/file
+git rebase --continue
+```
 
-## 5. Recovery commands
-- git rebase --continue — continue after resolving a conflict.
-- git rebase --abort — cancel and return to the pre-rebase state.
-- git rebase --skip — omit the current commit; use only intentionally.
+To cancel the whole rebase:
 
-## 6. Safety reminder
+```bash
+git rebase --abort
+```
 
-Do not casually rebase commits already shared with collaborators. Rewriting shared history can disrupt other people's work.
+## 5. Interactive rebase words
+
+- `pick` — keep the commit.
+- `reword` — change its message.
+- `squash` — join it with the commit above.
+- `drop` — remove it from the new history.
+
+Start with:
+
+```bash
+git rebase -i HEAD~3
+```
+
+## 6. Remember this
+
+- Merge joins branch histories.
+- Rebase replays your commits on a new base.
+- Rebase changes the IDs of the commits it replays.
+- Be careful with commits already shared with teammates.
