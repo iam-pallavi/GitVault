@@ -1,199 +1,278 @@
 <div align="center">
 
-<img src="../assets/git-rebase-animated.svg" width="100%" alt="Git rebase workflow"/>
+<img src="../assets/git-rebase-animated.svg" width="100%" alt="Git rebase visual"/>
 
 # Git Rebase
 
-**Rebase replays commits from your branch on top of a new base, creating new commit IDs.**
+**Simple meaning: Rebase moves your branch's work on top of the latest work from another branch.**
 
 </div>
 
 ---
 
-## 📌 What This Section Covers
-- Rebase meaning and commit graph
-- Basic rebase workflow
-- Merge vs rebase
-- Conflict resolution and recovery
-- Interactive rebase commands
-- Safe practices, exercises, and interview questions
+## 1. First, understand the situation
 
-## 1. 🧠 What is Git Rebase?
+Imagine you started working on a new feature. You created a branch called `feature`.
 
-The git rebase command takes commits from your current branch and replays them on top of another base branch or commit. It is commonly used to bring the latest changes from main into a feature branch while keeping the resulting history linear.
+While you were working, someone added new changes to `main`.
 
-**Important:** Rebase creates new commits with new IDs because their parent history has changed.
+Now your feature branch is behind `main`. You want to bring those new changes into your feature branch.
 
-## 2. 🔄 Understand Rebase
+One way to do this is **Git Rebase**.
+
+Think of it like this: you wrote two pages in your notebook, but your teacher gave you an updated first page. Rebase is like placing your two pages after the updated page so the story reads in order.
+
+## 2. What does rebase do?
 
 Before rebase:
 
-    C1---C2  feature
-   /
+```text
+      C1---C2  feature
+     /
 A---B---D---E  main
+```
 
-The feature branch started from B. Meanwhile, main advanced to E.
+- `A` and `B` are older commits.
+- You created `C1` and `C2` on your feature branch.
+- Meanwhile, `main` got two new commits: `D` and `E`.
 
-Run these commands while feature is checked out:
+Now run:
 
-    git switch feature
-    git rebase main
+```bash
+git switch feature
+git rebase main
+```
 
 After rebase:
 
-    A---B---D---E---C1'---C2'  feature
-                 main
+```text
+A---B---D---E---C1'---C2'  feature
+             main
+```
 
-Git replays the feature commits on top of the latest main.
+Git takes your feature changes and applies them again, one by one, after the latest `main` commit.
 
-## 3. ⚙️ Basic Workflow
+**Remember:** `C1'` and `C2'` are new commits. Their IDs are different from the old commits.
 
-    git status
-    git switch main
-    git pull --ff-only origin main
-    git switch feature
-    git rebase main
-    git log --oneline --graph --decorate --all
+## 3. Do a rebase step by step
 
-Use the correct branch names. For local practice, you do not need a remote repository.
+First, check that your work is safe:
 
-## 4. 🔀 Git Merge vs Git Rebase
+```bash
+git status
+```
 
-| Git Merge | Git Rebase |
+If you have unfinished changes, commit them or save them before starting.
+
+Now update your local `main` branch:
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+Move back to your feature branch:
+
+```bash
+git switch feature
+```
+
+Put your feature work after the latest `main` work:
+
+```bash
+git rebase main
+```
+
+Finally, look at the history:
+
+```bash
+git log --oneline --graph --all
+```
+
+That is the basic rebase process.
+
+## 4. Merge and Rebase: what is the difference?
+
+Both commands help bring work from one branch together with another. They do it differently.
+
+| Merge | Rebase |
 |---|---|
-| Combines branch histories | Replays commits onto a new base |
-| May create a merge commit | Creates new commit IDs for replayed commits |
-| Preserves existing branch topology | Often creates a linear history |
-| Does not rewrite existing commits | Rewrites the commits being rebased |
+| Joins the branch histories | Replays your commits on a new starting point |
+| Can add a merge commit | Makes new commit IDs for replayed commits |
+| Shows where branches came together | Often gives a straight, easy-to-read history |
+| Does not rewrite the existing commits | Rewrites the commits being replayed |
 
-Neither is universally better. Follow your team's workflow.
+**Easy way to remember:**
+- Merge = join two roads.
+- Rebase = move your road so it starts after the latest road.
 
-## 5. ⚠️ Rebase Conflicts
+Your team may prefer one method. Follow the team's rule.
 
-A conflict happens when a commit cannot be replayed cleanly.
+## 5. What if Git shows a conflict?
 
-1. Run git status to identify conflicted files.
-2. Open each file and resolve the conflict markers.
-3. Remove the markers and keep the correct final content.
-4. Stage the resolved file and continue:
+A conflict means Git cannot decide which change should stay. You need to choose the correct final content.
 
-    git add path/to/file
-    git rebase --continue
+Check which file has a problem:
 
-Useful recovery commands:
+```bash
+git status
+```
 
-| Command | Purpose |
+Open that file. You may see something like this:
+
+```text
+<<<<<<< HEAD
+Text from the latest main branch
+=======
+Text from the feature commit
+>>>>>>> commit-message
+```
+
+Edit the file yourself. Keep the correct content and delete the lines with `<<<<<<<`, `=======`, and `>>>>>>>`.
+
+Tell Git that you fixed the file:
+
+```bash
+git add path/to/file
+git rebase --continue
+```
+
+Git will continue applying the remaining commits. If another conflict appears, resolve it in the same way.
+
+### Three commands to remember
+
+| Command | Simple meaning |
 |---|---|
-| git rebase --continue | Continue after resolving conflicts |
-| git rebase --abort | Cancel and return to the original branch state |
-| git rebase --skip | Skip the current commit; only if you intentionally want to omit it |
-| git rebase --show-current-patch | Inspect the patch currently being replayed |
-| git status | Check what Git expects next |
+| `git rebase --continue` | I fixed the problem. Continue. |
+| `git rebase --abort` | Stop the rebase and go back to how things were before it started. |
+| `git rebase --skip` | Leave out the commit Git is trying to apply. Use only if you really want to leave out its changes. |
 
-## 6. 🧹 Interactive Rebase
+## 6. What is Interactive Rebase?
 
-Interactive rebase helps clean up a sequence of commits: combine small commits, edit messages, reorder commits, or remove a commit.
+Normal rebase moves your commits. **Interactive rebase** also lets you clean up your commits.
 
-    git rebase -i HEAD~3
+For example, maybe you made three commits:
+- Add profile page
+- Fix profile page spelling
+- Fix profile page spacing
 
-Git opens an editor with a list similar to:
+You may want these to appear as one clean commit instead of three small commits.
 
-    pick   a1b2c3d Add login page
-    pick   d4e5f6a Fix login spacing
-    pick   123abcd Update login validation
+Run:
 
-| Command | Meaning |
+```bash
+git rebase -i HEAD~3
+```
+
+Git opens a list of your last three commits. You can choose what to do with each one.
+
+| Word | What it means |
 |---|---|
-| pick | Keep the commit |
-| reword | Edit the commit message |
-| edit | Pause to amend or split the commit |
-| squash | Combine with previous commit and edit the combined message |
-| fixup | Combine with previous commit and discard this commit's message |
-| drop | Remove the commit from the resulting history |
-| exec | Run a shell command during rebase |
+| `pick` | Keep this commit |
+| `reword` | Keep the changes, but change the message |
+| `edit` | Pause so you can change the commit |
+| `squash` | Join this commit with the one above it |
+| `fixup` | Join it with the one above it and ignore its message |
+| `drop` | Remove this commit from the new history |
 
-Example: combine the second commit into the first:
+Example: join the second commit into the first:
 
-    pick   a1b2c3d Add login page
-    squash d4e5f6a Fix login spacing
-    pick   123abcd Update login validation
+```text
+pick   a1b2c3d Add profile page
+squash d4e5f6a Fix profile spelling
+pick   123abcd Fix profile spacing
+```
 
-Save and close the editor, then follow Git's prompts. Dropping or changing commits can remove work from the resulting history.
+Save and close the editor, then follow Git's instructions.
 
-## 7. 🛑 Golden Rule: Do Not Rebase Shared Public History
+**Practice this only in a test repository first.** Changing or dropping commits can remove work from the history.
 
-Avoid rebasing commits already pushed and used by collaborators. Rebase replaces commits with new IDs and can disrupt other people's work.
+## 7. Important safety rule
 
-- Rebase your own local feature commits when appropriate.
-- Coordinate with your team before rewriting a shared branch.
-- Do not use git push --force as a routine fix.
-- If a force update is explicitly approved for a branch you own, prefer git push --force-with-lease and understand the consequences.
+Avoid rebasing commits that you have already shared with other people.
 
-## 8. 🧪 Hands-on Practice
+Why? Rebase creates new commit IDs. Your teammates may still have the old commits, which can make everyone's history confusing.
 
-Use a temporary repository so your real project stays safe.
+A simple rule:
+- Your own local feature branch: rebase can be useful.
+- A branch that your team is already using: talk to the team before rewriting its history.
+- Never use `git push --force` just to make an error disappear. If your team has approved rewriting your own remote branch, understand the situation and use `--force-with-lease` carefully.
 
-    mkdir rebase-practice
-    cd rebase-practice
-    git init
+## 8. Try it yourself
 
-    # Create the first commit
-    echo "Project start" > notes.txt
-    git add notes.txt
-    git commit -m "Initial commit"
+Make a small practice repository. These commands create a simple example:
 
-    # Create a feature commit
-    git switch -c feature
-    echo "Feature work" >> notes.txt
-    git add notes.txt
-    git commit -m "Add feature work"
+```bash
+mkdir rebase-practice
+cd rebase-practice
+git init
+git branch -M main
 
-    # Add a new commit to main
-    git switch main
-    echo "Main update" >> notes.txt
-    git add notes.txt
-    git commit -m "Update main notes"
+# Make the first commit
+echo "Project started" > notes.txt
+git add notes.txt
+git commit -m "Start project"
 
-    # Rebase feature on updated main
-    git switch feature
-    git rebase main
-    git log --oneline --graph --decorate --all
+# Create a feature branch and add work
+git switch -c feature
+echo "Feature work" >> notes.txt
+git add notes.txt
+git commit -m "Add feature work"
 
-**Observe:** The feature commit is replayed on top of the latest main commit. If both branches changed the same line, resolve the conflict and continue.
+# Add another commit to main
+git switch main
+echo "Main branch update" >> notes.txt
+git add notes.txt
+git commit -m "Update main notes"
 
-### Practice challenges
-1. Create two commits on a feature branch and rebase onto an updated main.
-2. Use git rebase -i HEAD~2 to squash two practice commits.
-3. Change a commit message using reword.
-4. Create and resolve a conflict, then run git rebase --continue.
-5. Start a rebase and cancel it using git rebase --abort.
+# Rebase feature on main
+git switch feature
+git rebase main
 
-## 9. 🎯 Interview Questions
-1. What is Git rebase?
-2. How is rebase different from merge?
-3. Does rebase change commit hashes? Why?
-4. What is a linear commit history?
-5. What is interactive rebase?
-6. What is the difference between squash and fixup?
-7. How do you resolve a conflict during rebase?
-8. What do --continue, --skip, and --abort do?
-9. Why should you avoid rebasing shared public commits?
-10. What does git rebase -i HEAD~3 do?
+# See the commit history
+git log --oneline --graph --all
+```
 
-## 10. ✅ Completion Checklist
-- [ ] I can explain rebase in my own words.
-- [ ] I can rebase a feature branch onto main.
-- [ ] I understand that rebased commits receive new IDs.
-- [ ] I can resolve a rebase conflict.
-- [ ] I can continue and abort a rebase.
-- [ ] I can use interactive rebase to squash and reword commits.
-- [ ] I understand why shared public history should not be rebased casually.
+Look at the final history. Your feature commit should now come after the latest `main` commit.
 
-## 🧠 Remember
+### Small tasks to practise
+1. Create two commits on `feature`, then rebase it on `main`.
+2. Use `git rebase -i HEAD~2` and try `squash`.
+3. Change one commit message using `reword`.
+4. Try resolving a conflict in this practice repository.
+5. Start a rebase and cancel it with `git rebase --abort`.
 
-**Merge** joins branch histories. **Rebase** replays your commits on a new base. Rebase can make history cleaner, but it rewrites commit history—use it thoughtfully.
+## 9. Interview questions
 
-## 📚 References
-- [Git official documentation — git-rebase](https://git-scm.com/docs/git-rebase)
+Try answering these in your own words:
+
+1. What is Git Rebase?
+2. Why do developers use rebase?
+3. What is the main difference between merge and rebase?
+4. Does rebase change commit IDs?
+5. What is a rebase conflict?
+6. How do you continue after fixing a conflict?
+7. What does `git rebase --abort` do?
+8. What is interactive rebase?
+9. What does `squash` mean?
+10. Why should we be careful when rebasing a shared branch?
+
+## 10. Check what you learned
+
+- [ ] I can explain rebase without reading the notes.
+- [ ] I can move my feature branch on top of main.
+- [ ] I know why commit IDs change.
+- [ ] I can fix a conflict and continue.
+- [ ] I know how to cancel a rebase.
+- [ ] I can explain `pick`, `squash`, and `reword`.
+- [ ] I know why shared branches need extra care.
+
+## Quick recap
+
+**Rebase means replaying your branch's commits after the latest commit of another branch.** It can make the history easier to read, but it changes commit IDs. Practise on your own test branch before using it in shared work.
+
+---
+
+## Helpful references
+- [Git official documentation — rebase](https://git-scm.com/docs/git-rebase)
 - [GitHub Docs — About Git rebase](https://docs.github.com/en/get-started/using-git/about-git-rebase)
-- [Atlassian Git Tutorial — Rebase](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
