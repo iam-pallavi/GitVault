@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+<title id="title">Git rebase animated workflow</title>
+<desc id="desc">Feature commits are replayed on top of the latest main branch commits to form a linear history.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b3d"/><stop offset="1" stop-color="#30205c"/></linearGradient>
+<linearGradient id="feature" x1="0" x2="1"><stop stop-color="#53d6c7"/><stop offset="1" stop-color="#8a9cff"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="430" rx="26" fill="url(#bg)"/>
+<text x="60" y="62" fill="#fff" font-size="30" font-family="Arial" font-weight="700">GIT REBASE</text>
+<text x="60" y="96" fill="#cbd5ff" font-size="18" font-family="Arial">Replay your feature commits on top of the latest base</text>
+<g stroke="#8190c9" stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 300 H420"/><path d="M420 300 L520 220 H650"/><path d="M420 300 H760"/></g>
+<g fill="#aebaff" font-family="Arial" font-size="17"><text x="105" y="345">A</text><text x="245" y="345">B</text><text x="390" y="345">D</text><text x="535" y="345">E</text><text x="540" y="195">C1</text><text x="640" y="195">C2</text></g>
+<g fill="#53d6c7" stroke="#101b3d" stroke-width="4"><circle cx="120" cy="300" r="14"/><circle cx="260" cy="300" r="14"/><circle cx="420" cy="300" r="14"/><circle cx="560" cy="300" r="14"/></g>
+<g fill="#a5aaff" stroke="#101b3d" stroke-width="4"><circle cx="520" cy="220" r="14"/><circle cx="650" cy="220" r="14"/></g>
+<path d="M760 245 C820 150 900 150 940 245" stroke="#53d6c7" stroke-width="4" stroke-dasharray="9 10" fill="none"/>
+<path d="M930 230 L942 248 L953 226" stroke="#53d6c7" stroke-width="4" fill="none"/>
+<text x="845" y="135" fill="#53d6c7" font-size="20" font-family="Arial" font-weight="700">REPLAY</text>
+<g class="pulse" filter="url(#glow)"><path d="M760 300 H1080" stroke="url(#feature)" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="760" cy="300" r="15" fill="#53d6c7"/><circle cx="900" cy="300" r="15" fill="#7ea7ff"/><circle cx="1080" cy="300" r="15" fill="#a5aaff"/></g>
+<g fill="#fff" font-family="Arial" font-size="17"><text x="735" y="345">E</text><text x="875" y="345">C1'</text><text x="1050" y="345">C2'</text></g>
+<text x="60" y="400" fill="#cbd5ff" font-size="16" font-family="Arial">New commit IDs • Linear history • Rebase carefully on shared branches</text>
+<style>.pulse{animation:glow 2.4s ease-in-out infinite alternate;transform-origin:900px 300px}@keyframes glow{from{opacity:.65}to{opacity:1}}</style>
+</svg>
