@@ -373,6 +373,8 @@ git revert <commit>
 
 ### Rebase & Undo
 
+Detailed topic notes: [Git Rebase](04-Git-Rebase/README.md) · [Git Undo](05-Git-Undo/README.md)
+
 <details>
 <summary>When would you use <code>git rebase</code> instead of merge?</summary><br><b>
 
