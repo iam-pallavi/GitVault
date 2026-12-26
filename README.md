@@ -626,3 +626,9 @@ So Git does not need to reconstruct the entire repository history every time I r
 #### Maintained by Pallavi
 
 </div>
+
+
+## Git Diff & Git Internals
+
+- [Git Diff — Notes](06-Git-Diff/README.md) · [Visual Guide](06-Git-Diff/Visual-Guide.md)
+- [Git Internals — Notes](07-Git-Internals/README.md) · [Visual Guide](07-Git-Internals/Visual-Guide.md)
