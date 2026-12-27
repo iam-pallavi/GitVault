@@ -632,3 +632,10 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Diff — Notes](06-Git-Diff/README.md) · [Visual Guide](06-Git-Diff/Visual-Guide.md)
 - [Git Internals — Notes](07-Git-Internals/README.md) · [Visual Guide](07-Git-Internals/Visual-Guide.md)
+
+
+## GitHub & Remote Repositories
+
+- [GitHub — Notes](08-GitHub/README.md) · [Visual Guide](08-GitHub/Visual-Guide.md)
+- [Git Remote — Notes](09-Git-Remote/README.md) · [Visual Guide](09-Git-Remote/Visual-Guide.md)
+
