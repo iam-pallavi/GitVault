@@ -639,3 +639,7 @@ So Git does not need to reconstruct the entire repository history every time I r
 - [GitHub — Notes](08-GitHub/README.md) · [Visual Guide](08-GitHub/Visual-Guide.md)
 - [Git Remote — Notes](09-Git-Remote/README.md) · [Visual Guide](09-Git-Remote/Visual-Guide.md)
 
+## Git Tags & Stash
+
+- [Git Tags — Notes](10-Git-Tags/README.md) · [Visual Guide](10-Git-Tags/Visual-Guide.md)
+- [Git Stash — Notes](11-Git-Stash/README.md) · [Visual Guide](11-Git-Stash/Visual-Guide.md)
