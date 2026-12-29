@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">Git cherry-pick selected commit</title><desc id="desc">A selected commit on a feature branch is applied as a new commit on main.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10243a"/><stop offset="1" stop-color="#34204d"/></linearGradient></defs>
+<rect width="960" height="300" rx="24" fill="url(#bg)"/>
+<text x="48" y="52" fill="#fff" font-family="Arial" font-size="26" font-weight="700">GIT CHERRY-PICK · SELECT ONE CHANGE</text>
+<text x="50" y="82" fill="#cbd5e1" font-family="Arial" font-size="15">Apply a chosen commit to the branch you are on — not the whole source branch.</text>
+<g font-family="Arial" font-size="16" fill="#e2e8f0"><text x="58" y="130" font-weight="700">main</text><text x="58" y="215" font-weight="700">feature</text></g>
+<path d="M145 125 H830" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/><path d="M145 210 H830" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+<path d="M300 125 Q345 125 370 210" stroke="#64748b" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+<g fill="#dbeafe"><circle cx="190" cy="125" r="12"/><circle cx="300" cy="125" r="12"/><circle cx="410" cy="125" r="12"/><circle cx="190" cy="210" r="12"/><circle cx="300" cy="210" r="12"/><circle cx="410" cy="210" r="12"/><circle cx="520" cy="210" r="12"/></g>
+<circle cx="410" cy="210" r="18" fill="#fbbf24"><animate attributeName="r" values="16;22;16" dur="1.8s" repeatCount="indefinite"/></circle>
+<path d="M410 190 C450 155 490 145 550 125" stroke="#fbbf24" stroke-width="4" fill="none" stroke-dasharray="8 7"><animate attributeName="stroke-dashoffset" from="0" to="-30" dur="1s" repeatCount="indefinite"/></path>
+<circle cx="550" cy="125" r="15" fill="#86efac"><animate attributeName="r" values="12;17;12" dur="1.8s" repeatCount="indefinite"/></circle>
+<g font-family="Arial" font-size="13" text-anchor="middle" fill="#e2e8f0"><text x="190" y="155">A</text><text x="300" y="155">B</text><text x="410" y="155">C</text><text x="190" y="240">A</text><text x="300" y="240">D</text><text x="410" y="240" fill="#fbbf24">E selected</text><text x="520" y="240">F</text><text x="550" y="155" fill="#86efac">E′ new</text></g>
+<rect x="650" y="105" width="250" height="52" rx="10" fill="#0b1228" stroke="#64748b"/><text x="670" y="137" fill="#93c5fd" font-family="monospace" font-size="15">git cherry-pick &lt;id&gt;</text>
+<text x="650" y="190" fill="#cbd5e1" font-family="Arial" font-size="14">Original E stays on feature.</text><text x="650" y="212" fill="#cbd5e1" font-family="Arial" font-size="14">E′ is a new commit on main.</text>
+</svg>

@@ -643,3 +643,8 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Tags — Notes](10-Git-Tags/README.md) · [Visual Guide](10-Git-Tags/Visual-Guide.md)
 - [Git Stash — Notes](11-Git-Stash/README.md) · [Visual Guide](11-Git-Stash/Visual-Guide.md)
+
+## Git Log & Cherry-Pick
+
+- [Git Log — Notes](12-Git-Log/README.md) · [Visual Guide](12-Git-Log/Visual-Guide.md)
+- [Git Cherry-Pick — Notes](13-Git-Cherry-Pick/README.md) · [Visual Guide](13-Git-Cherry-Pick/Visual-Guide.md)
