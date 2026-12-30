@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<rect width="960" height="300" rx="18" fill="#101827"/>
+<text x="42" y="48" fill="#f8fafc" font-family="Arial" font-size="25" font-weight="700">GIT REFLOG · Reference movement history</text>
+<text x="42" y="82" fill="#9fb2cc" font-family="Arial" font-size="15">A local breadcrumb trail can help locate an earlier commit.</text>
+<path d="M105 160 H830" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Arial" text-anchor="middle">
+<circle cx="180" cy="160" r="22" fill="#2563eb"/><text x="180" y="166" fill="white" font-size="14">A</text>
+<circle cx="480" cy="160" r="22" fill="#16a34a"/><text x="480" y="166" fill="white" font-size="14">B</text>
+<circle cx="780" cy="160" r="22" fill="#7c3aed"/><text x="780" y="166" fill="white" font-size="14">C</text>
+<text x="180" y="205" fill="#cbd5e1" font-size="14">Earlier commit</text><text x="480" y="205" fill="#cbd5e1" font-size="14">Previous tip</text><text x="780" y="205" fill="#cbd5e1" font-size="14">Current tip</text>
+</g>
+<path d="M780 130 Q650 95 480 130" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="2s" repeatCount="indefinite"/></path>
+<rect x="320" y="235" width="320" height="40" rx="10" fill="#243449"/>
+<text x="480" y="261" text-anchor="middle" fill="#fbbf24" font-family="Arial" font-size="15">reflog → inspect → recover</text>
+<circle cx="480" cy="160" r="31" fill="none" stroke="#fbbf24" stroke-width="2"><animate attributeName="r" values="25;38;25" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.15;.9" dur="2.2s" repeatCount="indefinite"/></circle>
+</svg>
