@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<rect width="960" height="300" rx="18" fill="#101827"/>
+<text x="42" y="48" fill="#f8fafc" font-family="Arial" font-size="25" font-weight="700">GIT BLAME · Trace a line to its commit</text>
+<text x="42" y="82" fill="#9fb2cc" font-family="Arial" font-size="15">Line attribution is a starting point for understanding change — not assigning fault.</text>
+<rect x="55" y="115" width="390" height="140" rx="12" fill="#1e293b" stroke="#475569"/>
+<g font-family="monospace" font-size="16">
+<text x="78" y="151" fill="#94a3b8">10</text><text x="120" y="151" fill="#e2e8f0">price = 100</text>
+<rect x="68" y="166" width="365" height="34" rx="6" fill="#164e63"/>
+<text x="78" y="189" fill="#67e8f9">11</text><text x="120" y="189" fill="#f8fafc">quantity = 3</text>
+<text x="78" y="230" fill="#94a3b8">12</text><text x="120" y="230" fill="#e2e8f0">total = price * quantity</text>
+</g>
+<path d="M445 183 C520 183 515 158 590 158" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1.8s" repeatCount="indefinite"/></path>
+<rect x="590" y="118" width="315" height="90" rx="12" fill="#243449" stroke="#22d3ee"/>
+<text x="615" y="151" fill="#67e8f9" font-family="Arial" font-size="14">LAST CHANGING COMMIT</text>
+<text x="615" y="180" fill="#f8fafc" font-family="monospace" font-size="19">b7c91a2 · author · date</text>
+<rect x="600" y="230" width="295" height="38" rx="9" fill="#164e63"/>
+<text x="747" y="254" fill="#a5f3fc" font-family="Arial" font-size="15" text-anchor="middle">blame → show → understand</text>
+<circle cx="445" cy="183" r="8" fill="#22d3ee"><animate attributeName="r" values="6;12;6" dur="1.8s" repeatCount="indefinite"/></circle>
+</svg>
