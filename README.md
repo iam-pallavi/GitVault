@@ -648,3 +648,9 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Log — Notes](12-Git-Log/README.md) · [Visual Guide](12-Git-Log/Visual-Guide.md)
 - [Git Cherry-Pick — Notes](13-Git-Cherry-Pick/README.md) · [Visual Guide](13-Git-Cherry-Pick/Visual-Guide.md)
+
+
+## Git Reflog & Git Blame
+
+- [Git Reflog — Notes](14-Git-Reflog/README.md) · [Visual Guide](14-Git-Reflog/Visual-Guide.md)
+- [Git Blame — Notes](15-Git-Blame/README.md) · [Visual Guide](15-Git-Blame/Visual-Guide.md)
