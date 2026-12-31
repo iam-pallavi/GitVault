@@ -654,3 +654,9 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Reflog — Notes](14-Git-Reflog/README.md) · [Visual Guide](14-Git-Reflog/Visual-Guide.md)
 - [Git Blame — Notes](15-Git-Blame/README.md) · [Visual Guide](15-Git-Blame/Visual-Guide.md)
+
+
+## Git Worktree & Git Bisect
+
+- [Git Worktree — Notes](16-Git-Worktree/README.md) · [Visual Guide](16-Git-Worktree/Visual-Guide.md)
+- [Git Bisect — Notes](17-Git-Bisect/README.md) · [Visual Guide](17-Git-Bisect/Visual-Guide.md)
