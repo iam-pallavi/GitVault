@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330">
+<rect width="960" height="330" rx="18" fill="#101827"/>
+<text x="40" y="46" fill="#f8fafc" font-family="Arial" font-size="25" font-weight="700">GIT SUBMODULES · A repository inside a repository</text>
+<text x="40" y="74" fill="#9fb2cc" font-family="Arial" font-size="15">The parent records a precise commit from an independently versioned child.</text>
+<rect x="70" y="105" width="350" height="175" rx="14" fill="#172b43" stroke="#38bdf8" stroke-width="2"/>
+<text x="245" y="135" text-anchor="middle" fill="#7dd3fc" font-family="Arial" font-size="17" font-weight="700">SUPERPROJECT</text>
+<rect x="105" y="157" width="125" height="80" rx="9" fill="#243449" stroke="#64748b"/>
+<text x="167" y="190" text-anchor="middle" fill="#f8fafc" font-family="Arial" font-size="14">app files</text>
+<text x="167" y="211" text-anchor="middle" fill="#9fb2cc" font-family="Arial" font-size="12">parent tree</text>
+<rect x="255" y="157" width="130" height="80" rx="9" fill="#164e63" stroke="#22d3ee"/>
+<text x="320" y="185" text-anchor="middle" fill="#a5f3fc" font-family="Arial" font-size="14" font-weight="700">gitlink</text>
+<text x="320" y="207" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="12">abc123</text>
+<path d="M420 195 H535" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M525 187 L539 195 L525 203" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="545" y="105" width="345" height="175" rx="14" fill="#292044" stroke="#c084fc" stroke-width="2"/>
+<text x="717" y="135" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="17" font-weight="700">CHILD REPOSITORY</text>
+<rect x="585" y="157" width="265" height="80" rx="9" fill="#3f2b63" stroke="#c084fc"/>
+<text x="717" y="187" text-anchor="middle" fill="#f8fafc" font-family="Arial" font-size="15">own commit history</text>
+<text x="717" y="210" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="13">... 9f8e7d · abc123 · def456</text>
+<circle r="7" fill="#67e8f9"><animateMotion dur="2.8s" repeatCount="indefinite" path="M420 195 L545 195"/><animate attributeName="opacity" values="1;.25;1" dur="2.8s" repeatCount="indefinite"/></circle>
+<text x="480" y="310" text-anchor="middle" fill="#9fb2cc" font-family="Arial" font-size="14">Parent stores the selected child commit — not the child's whole history</text>
+</svg>

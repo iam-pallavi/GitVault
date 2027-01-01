@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330">
+<rect width="960" height="330" rx="18" fill="#101827"/>
+<text x="40" y="46" fill="#f8fafc" font-family="Arial" font-size="25" font-weight="700">GIT ARCHIVE · Package a selected source snapshot</text>
+<text x="40" y="74" fill="#9fb2cc" font-family="Arial" font-size="15">Choose a commit or tag, then export tracked files into a portable archive.</text>
+<rect x="55" y="115" width="220" height="145" rx="13" fill="#172b43" stroke="#38bdf8" stroke-width="2"/>
+<text x="165" y="145" text-anchor="middle" fill="#7dd3fc" font-family="Arial" font-size="16" font-weight="700">GIT VERSION</text>
+<g fill="#dbeafe" font-family="monospace" font-size="13">
+<text x="85" y="180">README.md</text><text x="85" y="204">src/app.py</text><text x="85" y="228">docs/guide.md</text>
+</g>
+<path d="M275 187 H390" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M380 179 L394 187 L380 195" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="405" y="125" width="155" height="125" rx="13" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+<text x="482" y="162" text-anchor="middle" fill="#a5f3fc" font-family="Arial" font-size="16" font-weight="700">git archive</text>
+<text x="482" y="190" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="13">HEAD / v1.0</text>
+<text x="482" y="216" text-anchor="middle" fill="#9fb2cc" font-family="Arial" font-size="12">prefix + format</text>
+<path d="M560 187 H675" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M665 179 L679 187 L665 195" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="690" y="105" width="215" height="70" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+<text x="797" y="135" text-anchor="middle" fill="#bfdbfe" font-family="Arial" font-size="16" font-weight="700">ZIP PACKAGE</text>
+<text x="797" y="157" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="13">project.zip</text>
+<rect x="690" y="190" width="215" height="70" rx="12" fill="#3f2b63" stroke="#c084fc" stroke-width="2"/>
+<text x="797" y="220" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="16" font-weight="700">TAR.GZ PACKAGE</text>
+<text x="797" y="242" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="13">project.tar.gz</text>
+<circle r="7" fill="#67e8f9"><animateMotion dur="2.7s" repeatCount="indefinite" path="M275 187 L405 187 L560 187 L690 140"/><animate attributeName="opacity" values="1;.25;1" dur="2.7s" repeatCount="indefinite"/></circle>
+<text x="480" y="305" text-anchor="middle" fill="#9fb2cc" font-family="Arial" font-size="14">A source snapshot, not a clone — no full Git history</text>
+</svg>

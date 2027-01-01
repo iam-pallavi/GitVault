@@ -660,3 +660,9 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Worktree — Notes](16-Git-Worktree/README.md) · [Visual Guide](16-Git-Worktree/Visual-Guide.md)
 - [Git Bisect — Notes](17-Git-Bisect/README.md) · [Visual Guide](17-Git-Bisect/Visual-Guide.md)
+
+
+## Git Submodules & Archive
+
+- [Git Submodules — Notes](18-Git-Submodules/README.md) · [Visual Guide](18-Git-Submodules/Visual-Guide.md)
+- [Git Archive — Notes](19-Git-Archive/README.md) · [Visual Guide](19-Git-Archive/Visual-Guide.md)
