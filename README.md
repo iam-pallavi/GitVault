@@ -666,3 +666,8 @@ So Git does not need to reconstruct the entire repository history every time I r
 
 - [Git Submodules — Notes](18-Git-Submodules/README.md) · [Visual Guide](18-Git-Submodules/Visual-Guide.md)
 - [Git Archive — Notes](19-Git-Archive/README.md) · [Visual Guide](19-Git-Archive/Visual-Guide.md)
+
+## Git Bundle & Git Clean
+
+- [Git Bundle — Notes](20-Git-Bundle/README.md) · [Visual Guide](20-Git-Bundle/Visual-Guide.md)
+- [Git Clean — Notes](21-Git-Clean/README.md) · [Visual Guide](21-Git-Clean/Visual-Guide.md)
